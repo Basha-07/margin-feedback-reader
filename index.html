@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2449ea">
+  <meta name="description" content="Read tutor feedback from rubrics, notes and revisions, find the original comments and work through one change at a time.">
+  <title>Feedback reader · Margin</title>
+  <link rel="icon" href="./mark.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="./landscape.webp">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./data.js" defer></script>
+  <script src="./engine.js" defer></script>
+  <script src="./icons.js" defer></script>
+  <script src="./assignments.js" defer></script>
+  <script src="./app.js" defer></script>
+  <script src="./tour.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#workspace">Skip to feedback</a>
+  <header><div class="wrap bar">
+    <a class="brand" href="#feedback" aria-label="Margin home"><img src="./mark.svg" width="39" height="39" alt="">Margin</a>
+    <nav aria-label="Workspace">
+      <a href="#feedback" data-page="feedback"><span data-icon="chat"></span>Feedback</a>
+      <a href="#plan" data-page="plan"><span data-icon="plan"></span>Action plan</a>
+      <a href="#saved" data-page="saved"><span data-icon="saved"></span>Saved</a>
+    </nav>
+    <div class="tools">
+      <button class="tour-start" data-act="tour" aria-label="Take a tour" aria-haspopup="dialog">
+        <span data-icon="play"></span><span class="tour-word">Take a tour</span><span class="tour-short">Tour</span>
+      </button>
+      <button class="ib" data-act="help" title="How Margin works" aria-label="How Margin works"><span data-icon="help"></span></button>
+      <span class="divider"></span>
+      <button class="profile" data-act="profile" aria-label="Learner settings" aria-haspopup="dialog"><span class="avatar face0"></span><span data-icon="down"></span></button>
+    </div>
+  </div></header>
+  <main class="wrap" id="workspace" tabindex="-1">
+    <div class="top">
+      <h1 id="heading">Feedback reader</h1>
+      <div class="commands">
+        <button id="assignment" class="btn" data-act="switch" aria-haspopup="dialog"></button>
+        <button class="btn primary" data-act="add" aria-label="Add feedback"><span data-icon="plus"></span><span>Add<span class="extra"> feedback</span></span></button>
+      </div>
+    </div>
+    <div id="assignment-info" hidden></div>
+    <div id="notice" role="status"></div>
+    <section id="spotlight" aria-label="Next revision"></section>
+    <section id="reader" aria-label="Comments">
+      <div class="section-row">
+        <div class="heading-group"><h2 id="source-label">Source comments</h2><span id="count" aria-live="polite"></span></div>
+        <div class="controls">
+          <label class="search"><span data-icon="search"></span><input id="search" aria-label="Search comments" type="search" placeholder="Search comments..." maxlength="100"></label>
+          <div class="view-toggle" role="group" aria-label="Comment layout">
+            <button class="ib" data-act="view" data-id="grid" aria-label="Grid view" title="Grid view"><span data-icon="grid"></span></button>
+            <button class="ib" data-act="view" data-id="list" aria-label="List view" title="List view"><span data-icon="list"></span></button>
+          </div>
+        </div>
+      </div>
+      <div class="filters" id="filters" role="group" aria-label="Filter by source"></div>
+      <div id="comments"></div>
+    </section>
+    <section id="plan" aria-label="Revision actions" hidden></section>
+    <noscript>Please enable JavaScript to use Margin.</noscript>
+  </main>
+  <dialog id="modal" aria-labelledby="modal-title"></dialog>
+  <div id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
